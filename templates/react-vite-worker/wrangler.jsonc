@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "cloudflare-auth-react-vite-template",
+  "name": "neiltzy-ai-2027",
   "main": "src/index.ts",
   "compatibility_date": "2026-07-11",
   "compatibility_flags": ["nodejs_compat"],
@@ -10,14 +10,19 @@
   },
   "vars": {
     "AUTH_ENV": "development",
+    "APP_NAME": "NEILTzy AI 2027",
     "AUTH_PUBLIC_ORIGIN": "http://localhost:8787",
+    "ENVIRONMENT": "production"
   },
   "d1_databases": [
     {
       "binding": "AUTH_DB",
       "database_name": "cloudflare-auth-react-vite-template-dev",
-      "database_id": "local-development",
+      "database_id": "b6eca3a7-36d5-4916-bf96-4f0bfa0e2ca7",
       "migrations_dir": "migrations",
     },
   ],
+  "ai": {
+    "binding": "AI"
+  },
 }
