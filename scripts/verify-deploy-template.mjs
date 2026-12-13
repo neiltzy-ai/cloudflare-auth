@@ -95,7 +95,7 @@ function checkPackageJson(pkg) {
     ["dependencies", "hono", versionMatrix.hono],
     ["devDependencies", "typescript", versionMatrix.typescript],
     ["devDependencies", "vitest", versionMatrix.vitest],
-    ["devDependencies", "wrangler", versionMatrix.wrangler],
+    ["devDependencies", "wrangler", versionMatrix.wrangler],--
   ]) {
     const actual = pkg[section]?.[name];
     if (actual !== expected) {

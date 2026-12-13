@@ -2,7 +2,7 @@
 import { createAuthClient } from "@cf-auth/client";
 import { createAuthRoutes } from "@cf-auth/hono";
 import { Hono } from "hono";
-import { createNeilTzyRouter, type NeilTzyEnv } from "./neiltzy-routes";
+import { createNeilTzyRouter, type NeilTzyEnv } from "./neiltzy-routes.js";
 import authConfig from "./auth.config.js";
 
 export const auth = createAuthClient({
@@ -10,7 +10,28 @@ export const auth = createAuthClient({
   });
 
   const app = new Hono<{ Bindings: NeilTzyEnv }>();
-
+app.get("/auth", (c) => {
+    return c.html(`<!DOCTYPE html>
+      <html lang="id">
+        <head>
+            <meta charset="UTF-8" />
+                <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+                    <title>My Account - NeilTzy AI</title>
+                        <style>
+                              body { background:#080b16; color:#f8fafc; font-family:system-ui,sans-serif; padding:24px; }
+                                    .card { max-width:480px; margin:40px auto; padding:20px; border-radius:12px; background:#111827; border:1px solid #1f2937; }
+                                          a { color:#38bdf8; }
+                                              </style>
+                                                </head>
+                                                  <body>
+                                                      <div class="card">
+                                                            <h1>My Account</h1>
+                                                                  <p>Halaman akun aktif. Periksa status sesi di <code>/auth/session</code> atau kembali ke dashboard.</p>
+                                                                        <p><a href="/">← Kembali ke Dashboard</a></p>
+                                                                            </div>
+                                                                              </body>
+                                                                                </html>`);
+})
   // Authentication routes
   app.route(
     authConfig.basePath,

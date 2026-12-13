@@ -6,18 +6,18 @@
   "compatibility_flags": ["nodejs_compat"],
   "observability": {
     "enabled": true,
-    "head_sampling_rate": 1,
+    "head_sampling_rate": 1
   },
   "vars": {
     "AUTH_ENV": "development",
-    "AUTH_PUBLIC_ORIGIN": "http://localhost:8787",
+    "AUTH_PUBLIC_ORIGIN": "http://localhost:8787"
   },
   "d1_databases": [
     {
       "binding": "AUTH_DB",
       "database_name": "cloudflare-auth-worker-template-dev",
       "database_id": "local-development",
-      "migrations_dir": "migrations",
-    },
-  ],
+      "migrations_dir": "migrations"
+    }
+  ]
 }

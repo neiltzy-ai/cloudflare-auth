@@ -1,0 +1,40 @@
+
+import { createAuthClient } from "@cf-auth/client";
+import { createAuthRoutes } from "@cf-auth/hono";
+import { Hono } from "hono";
+import authConfig from "./auth.config.js";
+
+export const auth = createAuthClient({
+  basePath: "/auth",
+  });
+
+  const app = new Hono();
+
+  // Authentication routes
+  app.route(
+    authConfig.basePath,
+      createAuthRoutes(authConfig)
+      );
+
+      // NeilTzy AI homepage
+      app.get("/", (c) => {
+        return c.html(`
+            <!DOCTYPE html>
+                <html lang="id">
+                      <head>
+                              <meta charset="UTF-8">
+                                      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                                              <title>NeilTzy AI</title>
+                                                    </head>
+                                                          <body>
+                                                                  <h1>NeilTzy AI</h1>
+                                                                          <p>Selamat datang di platform NeilTzy AI.</p>
+                                                                                  <p>AI Chat dan AI Coding Assistant sedang dalam pengembangan.</p>
+                                                                                        </body>
+                                                                                            </html>
+                                                                                              `);
+                                                                                              });
+
+                                                                                              export default app;
+
+                                                                                              
