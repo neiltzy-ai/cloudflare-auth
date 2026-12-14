@@ -37,7 +37,7 @@ async function callGemini(apiKey: string, model: string, mode: AIMode, prompt: s
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       system_instruction: {
-        parts: [{ text: SYSTEM_PROMPTS[mode] }],
+        parts: [{ text: SYSTEM_PROMPTS[mode] || SYSTEM_PROMPTS.chat || "You are NeilTzy AI." }],
       },
       contents: [
         {
@@ -75,7 +75,7 @@ export function createNeilTzyRouter() {
       ok: true,
       app: "NeilTzy AI",
       hasGeminiKey: Boolean(c.env.GEMINI_API_KEY),
-      model: c.env.GEMINI_MODEL || "gemini-2.5-flash",
+      model: c.env.GEMINI_MODEL || "gemini-3.5-flash-lite",
     });
   });
 
@@ -155,22 +155,27 @@ export function createNeilTzyRouter() {
       .bind(userMsgId, sessionId, userId, rawPrompt, now)
       .run();
 
-    const model = c.env.GEMINI_MODEL || "gemini-2.5-flash";
-    const reply = await callGemini(apiKey, model, mode, combinedPrompt);
+    try {
+   const model = c.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
+   const reply = await callGemini(apiKey, model, mode, combinedPrompt);
 
-    const aiMsgId = crypto.randomUUID();
-    const replyTime = new Date().toISOString();
-    await c.env.AUTH_DB.prepare(
-      "INSERT INTO ai_messages (id, session_id, user_id, role, content, created_at) VALUES (?, ?, ?, 'assistant', ?, ?)"
-    )
-      .bind(aiMsgId, sessionId, userId, reply, replyTime)
-      .run();
+   const aiMsgId = crypto.randomUUID();
+   const replyTime = new Date().toISOString();
+   await c.env.AUTH_DB.prepare(
+     "INSERT INTO ai_messages (id, session_id, user_id, role, content, created_at) VALUES (?, ?, ?, 'assistant', ?, ?)"
+   )
+     .bind(aiMsgId, sessionId, userId, reply, replyTime)
+     .run();
 
-    return c.json({
-      sessionId,
-      mode,
-      reply,
-    });
+   return c.json({
+     sessionId,
+     mode,
+     reply,
+   });
+ } catch (err: unknown) {
+   const msg = err instanceof Error ? err.message : String(err);
+   return c.json({ error: msg || "Gagal memproses permintaan AI." }, 502);
+ }
   });
 
   return api;
